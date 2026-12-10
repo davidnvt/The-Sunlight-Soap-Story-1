@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocab Booster • The Tuatara</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --navy:#14324d; --blue:#1f6392; --blue-soft:#e8f1f8; --amber:#f5a524; --amber-soft:#fff5dc;
+  --green:#15803d; --green-soft:#e6f5eb; --red:#c2410c; --red-soft:#fdebe2;
+  --line:#dde6ee; --text:#1b2b3a; --muted:#5f7385; --bg:#f4f7fb; --stick:110px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--text); font-size:17px; line-height:1.55; }
+
+/* Header + tabs */
+.top { position:sticky; top:0; z-index:100; background:var(--navy); color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15); }
+.top-inner { max-width:1100px; margin:0 auto; padding:12px 20px 6px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo { width:42px; height:42px; border-radius:12px; background:var(--amber); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+.brand-title { font-weight:800; letter-spacing:.05em; font-size:1.08rem; }
+.brand-sub { font-size:.8rem; opacity:.75; }
+.fb-link { color:var(--navy); background:var(--amber); padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.88rem; }
+.fb-link:hover { filter:brightness(1.05); }
+.tabs { max-width:1100px; margin:0 auto; padding:0 12px; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; background:none; border:none; color:rgba(255,255,255,.68); padding:10px 14px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+.tab:hover { color:#fff; }
+.tab.active { color:#fff; border-bottom-color:var(--amber); }
+.tab i { margin-right:6px; }
+
+main { max-width:1100px; margin:0 auto; padding:26px 20px 90px; }
+.pane { display:none; }
+.pane.active { display:block; animation:fade .2s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+.pane-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+.pane-title { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.pane-desc { color:var(--muted); font-size:.93rem; max-width:640px; }
+.actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.score { font-weight:700; background:var(--blue-soft); color:var(--blue); padding:7px 14px; border-radius:999px; font-size:.9rem; }
+.btn { font:inherit; font-size:.9rem; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--blue); }
+.btn:hover { background:var(--blue-soft); }
+.btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.primary:hover { background:#174f76; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.pos { display:inline-block; font-size:.72rem; font-weight:700; background:var(--amber-soft); color:#94570a; padding:1px 9px; border-radius:20px; vertical-align:middle; }
+
+/* Learn */
+.search { width:100%; max-width:360px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); font:inherit; font-size:.95rem; outline:none; background:#fff; }
+.search:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(31,99,146,.12); }
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:16px; }
+@media (max-width:560px) { .vocab-grid { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.vc-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+.vc-num { color:var(--muted); font-weight:700; font-size:.85rem; }
+.vc-word { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.vc-ipa { color:var(--blue); }
+.say { background:var(--blue-soft); border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; color:var(--blue); margin-left:auto; }
+.say:hover { background:var(--amber); color:var(--navy); }
+.say.small { width:24px; height:24px; font-size:.7rem; margin-left:4px; vertical-align:middle; }
+.vc-vi { font-weight:700; color:#a24d07; }
+.vc-def { color:var(--muted); font-size:.95rem; margin-bottom:6px; }
+.vc-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:12px 0 5px; }
+.vc-usage { padding-left:18px; font-size:.95rem; }
+.vc-usage li { margin-bottom:3px; }
+.vc-ex { border-left:3px solid var(--blue-soft); padding:2px 0 2px 12px; margin-bottom:8px; font-size:.95rem; }
+.vc-ex-vi { color:var(--muted); font-style:italic; font-size:.9rem; }
+.vc-syn { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.85rem; }
+.vc-syn span { background:var(--green-soft); color:var(--green); padding:2px 10px; border-radius:20px; }
+.vc-note { margin-top:10px; background:var(--amber-soft); border-radius:10px; padding:8px 12px; font-size:.88rem; }
+
+/* MCQ */
+.q-list { display:flex; flex-direction:column; gap:14px; }
+.q { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.q-text { font-weight:600; margin-bottom:12px; font-size:1.05rem; }
+.q-num { color:var(--blue); font-weight:800; margin-right:6px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:680px) { .opts { grid-template-columns:1fr; } }
+.opt { display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:.95rem; background:#f8fafc; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; color:var(--text); }
+.opt:hover { border-color:var(--blue); background:var(--blue-soft); }
+.opt .key { flex:0 0 26px; height:26px; border-radius:50%; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:var(--muted); }
+.q.done .opt { cursor:default; }
+.q.done .opt:hover { border-color:var(--line); background:#f8fafc; }
+.q.done .opt:not(.right):not(.wrong) { opacity:.55; }
+.opt.right, .q.done .opt.right:hover { border-color:var(--green); background:var(--green-soft); }
+.opt.right .key { background:var(--green); color:#fff; border-color:var(--green); }
+.opt.wrong, .q.done .opt.wrong:hover { border-color:var(--red); background:var(--red-soft); }
+.opt.wrong .key { background:var(--red); color:#fff; border-color:var(--red); }
+.fb { margin-top:12px; padding:10px 14px; border-radius:12px; font-size:.9rem; line-height:1.65; }
+.fb.ok { background:var(--green-soft); }
+.fb.no { background:var(--red-soft); }
+.gap { display:inline-block; min-width:90px; border-bottom:2px solid #9fb6c8; text-align:center; }
+.gap.filled { color:var(--green); font-weight:700; border-bottom-color:var(--green); min-width:0; padding:0 4px; }
+
+/* Fill-in (word bank + inline slots) */
+.bank { position:sticky; top:var(--stick); z-index:50; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:18px; box-shadow:0 8px 18px rgba(20,50,77,.08); }
+.bank-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font:inherit; font-size:.95rem; font-weight:600; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:6px 14px; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 #134a70; }
+.chip:hover { background:#174f76; }
+.chip.used { background:#eef1f4; color:#aab4be; text-decoration:line-through; cursor:default; box-shadow:none; }
+.chip.dragging, .slot.dragging { opacity:.35; }
+.ghost { position:fixed; left:0; top:0; z-index:1000; pointer-events:none; background:var(--amber); color:var(--navy); font-weight:700; font-size:1rem; padding:7px 16px; border-radius:10px; box-shadow:0 12px 26px rgba(0,0,0,.28); white-space:nowrap; }
+body.is-dragging, body.is-dragging * { cursor:grabbing !important; user-select:none; }
+.items { display:flex; flex-direction:column; gap:10px; }
+.item { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+.item-line { display:flex; gap:12px; align-items:baseline; }
+.item-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-weight:700; font-size:.85rem; display:inline-flex; align-items:center; justify-content:center; }
+.item-body { line-height:2; }
+.slot { font:inherit; font-weight:700; display:inline-block; min-width:130px; padding:0 12px; margin:0 3px; border:none; border-bottom:2px dashed #9fb6c8; background:#f5f8fb; border-radius:6px 6px 0 0; color:var(--blue); cursor:pointer; text-align:center; line-height:1.8; }
+.slot.empty { color:#a9bccb; font-weight:500; }
+.slot:not(.empty) { cursor:grab; touch-action:none; }
+.slot.over { background:var(--amber-soft); border-bottom:2px solid var(--amber); transform:scale(1.06); }
+.slot.pop { animation:pop .25s; }
+@keyframes pop { 50% { transform:scale(1.1); } }
+.checked .slot { cursor:default; }
+.slot.right { background:var(--green-soft); border-bottom:2px solid var(--green); color:var(--green); cursor:default; }
+.slot.wrong { background:var(--red-soft); border-bottom:2px solid var(--red); color:var(--red); cursor:default; text-decoration:line-through; }
+.fix { color:var(--green); font-weight:700; margin-right:4px; }
+.def { color:var(--text); }
+.expl { margin-top:8px; margin-left:40px; padding:8px 12px; border-radius:10px; background:#f8fafc; font-size:.87rem; color:var(--muted); line-height:1.6; }
+.result { display:none; margin-top:18px; padding:14px 18px; border-radius:14px; font-weight:600; }
+.result.good { background:var(--green-soft); color:var(--green); }
+.result.mid { background:var(--amber-soft); color:#8a520a; }
+@media (max-width:560px) { .expl { margin-left:0; } .slot { min-width:100px; } .chip { font-size:.88rem; padding:5px 11px; } .bank { padding:10px 12px; } .top-inner { padding:10px 14px 4px; } .fb-link { padding:5px 12px; font-size:.8rem; } .brand-logo { width:34px; height:34px; font-size:1rem; } main { padding:18px 12px 80px; } .pane-title { font-size:1.2rem; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+      <div><div class="brand-title">IELTS VOCAB BOOSTER</div><div class="brand-sub">Unit: The Tuatara · 21 từ vựng</div></div>
+    </div>
+    <a class="fb-link" href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="learn"><i class="fas fa-book-open"></i>Học từ</button>
+    <button class="tab" data-tab="mcqDef"><i class="fas fa-list-check"></i>Chọn nghĩa</button>
+    <button class="tab" data-tab="mcqFill"><i class="fas fa-spell-check"></i>Chọn từ</button>
+    <button class="tab" data-tab="matching"><i class="fas fa-link"></i>Nối nghĩa</button>
+    <button class="tab" data-tab="comp1"><i class="fas fa-pen"></i>Điền từ 1</button>
+    <button class="tab" data-tab="comp2"><i class="fas fa-pen"></i>Điền từ 2</button>
+    <button class="tab" data-tab="comp3"><i class="fas fa-pen"></i>Điền từ 3</button>
+    <button class="tab" data-tab="comp4"><i class="fas fa-pen"></i>Điền từ 4</button>
+  </nav>
+</div>
+
+<main id="main"></main>
+
+<script>
+// ======================== DATA ========================
+const W = [
+  { w: "reptile", pos: "n", ipa: "/ˈreptaɪl/", vi: "loài bò sát",
+    def: "a cold-blooded animal with dry skin covered in scales that usually lays eggs, for example a snake or a lizard",
+    usage: ["<b>an ancient / prehistoric reptile</b> – loài bò sát cổ đại / tiền sử", "<b>reptiles and amphibians</b> – bò sát và lưỡng cư", "<b>a reptile house</b> – khu bò sát (ở sở thú)"],
+    ex: [ { en: "The tuatara is an ancient reptile found only in New Zealand.", vi: "Tuatara là loài bò sát cổ xưa chỉ có ở New Zealand." },
+          { en: "Snakes, lizards and crocodiles are all reptiles.", vi: "Rắn, thằn lằn và cá sấu đều là loài bò sát." } ],
+    syn: ["cold-blooded animal", "saurian", "lizard (một loại)"],
+    note: "Tính từ: <b>reptilian</b>. Phân biệt: <b>amphibian</b> = lưỡng cư (ếch, nhái)." },
+
+  { w: "commemorate", pos: "v", ipa: "/kəˈmeməreɪt/", vi: "tưởng nhớ, kỷ niệm, tôn vinh",
+    def: "to show that you remember and respect an important person or event, for example with a ceremony, statue or coin",
+    usage: ["<b>commemorate an event / anniversary</b> – kỷ niệm sự kiện / ngày kỷ niệm", "<b>be commemorated on a coin / stamp</b> – được khắc trên đồng xu / in trên tem", "<b>a statue commemorating sb</b> – bức tượng tưởng niệm ai"],
+    ex: [ { en: "The tuatara is commemorated on the back of the five-cent coin.", vi: "Tuatara được khắc hình trên mặt sau đồng xu 5 cent để tôn vinh." },
+          { en: "A ceremony was held to commemorate the end of the war.", vi: "Một buổi lễ được tổ chức để kỷ niệm ngày kết thúc chiến tranh." } ],
+    syn: ["honour", "celebrate", "remember"],
+    note: "Chính tả: <b>co<u>mm</u>e<u>m</u>orate</b> (2 chữ m đầu, 1 chữ m sau). Danh từ: <b>commemoration</b>." },
+
+  { w: "affinity", pos: "n", ipa: "/əˈfɪnəti/", vi: "sự gắn bó, sự yêu mến; sự tương đồng, quan hệ gần gũi",
+    def: "a strong feeling that you like and understand someone or something; or a close similarity or relationship between things",
+    usage: ["<b>an affinity with / for sb/sth</b> – sự gắn bó / yêu mến với...", "<b>feel a natural affinity</b> – có sự yêu mến tự nhiên", "<b>a close affinity between A and B</b> – sự tương đồng gần gũi giữa A và B"],
+    ex: [ { en: "New Zealanders feel a special affinity with their native wildlife.", vi: "Người New Zealand có sự gắn bó đặc biệt với động vật hoang dã bản địa." },
+          { en: "The tuatara has a closer affinity with ancient reptiles than with modern lizards.", vi: "Tuatara có quan hệ gần gũi với các loài bò sát cổ đại hơn là với thằn lằn hiện đại." } ],
+    syn: ["connection", "bond", "similarity"],
+    note: "Trong IELTS Reading về sinh học, <b>affinity</b> thường mang nghĩa \"quan hệ họ hàng gần\" giữa các loài." },
+
+  { w: "legacy", pos: "n", ipa: "/ˈleɡəsi/", vi: "di sản, những gì để lại",
+    def: "something that exists as a result of the past, or that is left behind by someone who has died",
+    usage: ["<b>leave a legacy</b> – để lại di sản", "<b>a lasting legacy</b> – di sản lâu dài", "<b>the legacy of the past / colonialism</b> – di sản / hậu quả của quá khứ / chủ nghĩa thực dân"],
+    ex: [ { en: "The tuatara is a living legacy of the age of dinosaurs.", vi: "Tuatara là di sản sống của thời đại khủng long." },
+          { en: "The athlete left a lasting legacy for future generations.", vi: "Vận động viên ấy để lại di sản lâu dài cho các thế hệ sau." } ],
+    syn: ["heritage", "inheritance", "remnant"],
+    note: "Có thể mang nghĩa tích cực (di sản) hoặc tiêu cực (hậu quả để lại: <i>a legacy of pollution</i>)." },
+
+  { w: "aspect", pos: "n", ipa: "/ˈæspekt/", vi: "khía cạnh, mặt",
+    def: "a particular part or feature of a situation, an idea or a problem",
+    usage: ["<b>every / various aspects of sth</b> – mọi / nhiều khía cạnh của...", "<b>an important / key aspect</b> – khía cạnh quan trọng / then chốt", "<b>in all aspects</b> – về mọi mặt"],
+    ex: [ { en: "Many aspects of the tuatara's biology are unusual.", vi: "Nhiều khía cạnh trong đặc điểm sinh học của tuatara rất khác thường." },
+          { en: "Technology affects almost every aspect of our lives.", vi: "Công nghệ ảnh hưởng đến hầu hết mọi mặt của cuộc sống." } ],
+    syn: ["feature", "side", "element"],
+    note: "Từ rất hay dùng trong Writing Task 2: <i>One aspect of the problem is...</i>" },
+
+  { w: "anatomy", pos: "n", ipa: "/əˈnætəmi/", vi: "cấu tạo cơ thể; giải phẫu học",
+    def: "the structure of the body of a person, animal or plant; or the scientific study of this",
+    usage: ["<b>human anatomy</b> – giải phẫu người", "<b>the anatomy of an animal</b> – cấu tạo cơ thể của một loài vật", "<b>study anatomy</b> – học giải phẫu"],
+    ex: [ { en: "The tuatara's anatomy is quite different from that of modern lizards.", vi: "Cấu tạo cơ thể của tuatara khá khác so với thằn lằn hiện đại." },
+          { en: "Medical students spend years studying human anatomy.", vi: "Sinh viên y dành nhiều năm học giải phẫu người." } ],
+    syn: ["bodily structure", "physical make-up", "morphology"],
+    note: "Tính từ: <b>anatomical</b>. Nhấn âm 2: a-<b>NAT</b>-o-my." },
+
+  { w: "odd", pos: "adj", ipa: "/ɒd/", vi: "kỳ lạ, kỳ quặc; (số) lẻ",
+    def: "strange or unusual; or (of a number) not able to be divided exactly by two",
+    usage: ["<b>an odd feature / smell</b> – đặc điểm / mùi kỳ lạ", "<b>It's odd that...</b> – thật lạ là...", "<b>odd numbers</b> – số lẻ; <b>the odd one out</b> – cái khác biệt trong nhóm"],
+    ex: [ { en: "One odd feature of the tuatara is the 'third eye' on top of its head.", vi: "Một đặc điểm kỳ lạ của tuatara là 'con mắt thứ ba' trên đỉnh đầu." },
+          { en: "It's odd that nobody noticed the mistake.", vi: "Thật lạ là không ai nhận ra lỗi sai." } ],
+    syn: ["strange", "peculiar", "unusual"],
+    note: "<b>odd number</b> = số lẻ; <b>even number</b> = số chẵn." },
+
+  { w: "striking", pos: "adj", ipa: "/ˈstraɪkɪŋ/", vi: "nổi bật, ấn tượng, đáng chú ý",
+    def: "very noticeable or unusual; or very attractive",
+    usage: ["<b>a striking feature / difference</b> – đặc điểm / sự khác biệt nổi bật", "<b>a striking example</b> – ví dụ điển hình, ấn tượng", "<b>bear a striking resemblance to</b> – giống ai / cái gì đến kinh ngạc"],
+    ex: [ { en: "The most striking feature of the tuatara is the row of spines along its back.", vi: "Đặc điểm nổi bật nhất của tuatara là hàng gai dọc sống lưng." },
+          { en: "There is a striking difference between the two results.", vi: "Có sự khác biệt rõ rệt giữa hai kết quả." } ],
+    syn: ["noticeable", "remarkable", "impressive"],
+    note: "Động từ <b>strike</b> = gây ấn tượng: <i>It strikes me that...</i> = Tôi chợt nhận ra rằng..." },
+
+  { w: "demise", pos: "n", ipa: "/dɪˈmaɪz/", vi: "sự diệt vong, sự sụp đổ, sự lụi tàn",
+    def: "the end or failure of something; or the death of a person (formal)",
+    usage: ["<b>the demise of sth</b> – sự lụi tàn của...", "<b>lead to / cause the demise of</b> – dẫn đến sự diệt vong của...", "<b>an early / untimely demise</b> – sự ra đi sớm"],
+    ex: [ { en: "The arrival of rats contributed to the demise of tuatara on the mainland.", vi: "Sự xuất hiện của chuột góp phần khiến tuatara biến mất trên đất liền." },
+          { en: "The demise of the dinosaurs happened about 66 million years ago.", vi: "Khủng long bị diệt vong khoảng 66 triệu năm trước." } ],
+    syn: ["end", "collapse", "death"],
+    note: "Trang trọng. Thường dùng: <i>the demise of</i> + loài / công ty / ngành nghề." },
+
+  { w: "contemporary", pos: "n", ipa: "/kənˈtemprəri/", vi: "người / vật cùng thời",
+    def: "a person or thing living or existing at the same time as another",
+    usage: ["<b>a contemporary of sb</b> – người cùng thời với ai", "<b>sb's contemporaries</b> – những người cùng thời của ai", "<b>outlive its contemporaries</b> – sống lâu hơn những loài cùng thời"],
+    ex: [ { en: "The tuatara survived long after its contemporaries, the dinosaurs, died out.", vi: "Tuatara vẫn tồn tại rất lâu sau khi những loài cùng thời với nó là khủng long đã tuyệt chủng." },
+          { en: "Mozart was a contemporary of Haydn.", vi: "Mozart là người cùng thời với Haydn." } ],
+    syn: ["peer", "equal", "fellow"],
+    note: "Khi là tính từ, <b>contemporary</b> = đương đại (<i>contemporary art</i>). Ở danh sách này dùng là <b>danh từ</b>." },
+
+  { w: "predator", pos: "n", ipa: "/ˈpredətə(r)/", vi: "động vật săn mồi, kẻ săn mồi",
+    def: "an animal that kills and eats other animals",
+    usage: ["<b>natural predator</b> – kẻ thù tự nhiên", "<b>introduced predators</b> – loài săn mồi du nhập", "<b>top / apex predator</b> – loài săn mồi đứng đầu chuỗi thức ăn"],
+    ex: [ { en: "Rats are major predators of tuatara eggs and young.", vi: "Chuột là kẻ săn mồi chính của trứng và con non tuatara." },
+          { en: "Sharks are the top predators in the ocean.", vi: "Cá mập là loài săn mồi đứng đầu đại dương." } ],
+    syn: ["hunter", "carnivore", "killer"],
+    note: "Trái nghĩa: <b>prey</b> (con mồi). Tính từ: <b>predatory</b>." },
+
+  { w: "appetite", pos: "n", ipa: "/ˈæpɪtaɪt/", vi: "sự thèm ăn, khẩu vị; sự ham muốn",
+    def: "the desire to eat; or a strong desire for something",
+    usage: ["<b>a big / healthy appetite</b> – ăn khỏe, ăn ngon miệng", "<b>lose your appetite</b> – mất cảm giác thèm ăn", "<b>an appetite for sth</b> – ham muốn điều gì (success, risk, travel)"],
+    ex: [ { en: "Rats have a huge appetite for eggs and insects.", vi: "Chuột rất háu ăn trứng và côn trùng." },
+          { en: "Illness can cause you to lose your appetite.", vi: "Bệnh tật có thể khiến bạn chán ăn." } ],
+    syn: ["hunger", "craving", "desire"],
+    note: "Chính tả: <b>appetite</b> (1 chữ t ở giữa, 1 chữ t cuối). Món khai vị: <b>appetizer / appetiser</b>." },
+
+  { w: "distinction", pos: "n", ipa: "/dɪˈstɪŋkʃn/", vi: "sự khác biệt, sự phân biệt; nét đặc biệt, vinh dự; hạng xuất sắc",
+    def: "a clear difference between things; or a special quality, honour or high grade",
+    usage: ["<b>make / draw a distinction between</b> – phân biệt giữa...", "<b>have the distinction of being...</b> – có vinh dự / đặc điểm là...", "<b>pass with distinction</b> – đỗ loại xuất sắc"],
+    ex: [ { en: "The tuatara has the distinction of being the only survivor of an ancient group of reptiles.", vi: "Tuatara có điểm đặc biệt là loài duy nhất còn sống sót của một nhóm bò sát cổ đại." },
+          { en: "It is important to draw a distinction between facts and opinions.", vi: "Điều quan trọng là phân biệt giữa sự thật và ý kiến." } ],
+    syn: ["difference", "honour", "excellence"],
+    note: "Tính từ: <b>distinct</b> (riêng biệt), <b>distinctive</b> (đặc trưng)." },
+
+  { w: "relatively", pos: "adv", ipa: "/ˈrelətɪvli/", vi: "tương đối",
+    def: "to a fairly large degree, especially when compared with other things",
+    usage: ["<b>relatively small / easy / cheap</b> – tương đối nhỏ / dễ / rẻ", "<b>relatively few</b> – tương đối ít", "<b>relatively speaking</b> – nói một cách tương đối"],
+    ex: [ { en: "Tuatara grow relatively slowly.", vi: "Tuatara lớn tương đối chậm." },
+          { en: "The test was relatively easy.", vi: "Bài kiểm tra tương đối dễ." } ],
+    syn: ["comparatively", "fairly", "quite"],
+    note: "Hữu ích cho Writing Task 1: <i>remained relatively stable</i> = giữ tương đối ổn định." },
+
+  { w: "thrive", pos: "v", ipa: "/θraɪv/", vi: "phát triển mạnh, sinh sôi",
+    def: "to grow, develop or be successful",
+    usage: ["<b>thrive in + điều kiện</b> – phát triển tốt trong...", "<b>thrive on sth</b> – phát triển nhờ...", "<b>a thriving population / business</b> – quần thể / doanh nghiệp phát triển mạnh"],
+    ex: [ { en: "Tuatara thrive on islands that are free of rats.", vi: "Tuatara phát triển mạnh trên những hòn đảo không có chuột." },
+          { en: "Some plants thrive in dry conditions.", vi: "Một số loài cây phát triển tốt trong điều kiện khô hạn." } ],
+    syn: ["flourish", "prosper", "grow"],
+    note: "Quá khứ: <b>thrived</b>. Tính từ: <b>thriving</b>." },
+
+  { w: "eradication", pos: "n", ipa: "/ɪˌrædɪˈkeɪʃn/", vi: "sự xóa sổ, sự tiệt trừ",
+    def: "the complete destruction or removal of something bad, such as a disease or a pest",
+    usage: ["<b>the eradication of rats / disease / poverty</b> – xóa sổ chuột / bệnh tật / nghèo đói", "<b>an eradication programme</b> – chương trình tiệt trừ", "<b>pest eradication</b> – diệt trừ loài gây hại"],
+    ex: [ { en: "The eradication of rats from offshore islands has helped tuatara recover.", vi: "Việc xóa sổ chuột trên các đảo ngoài khơi đã giúp tuatara phục hồi." },
+          { en: "The eradication of smallpox was a great medical achievement.", vi: "Xóa sổ bệnh đậu mùa là một thành tựu y học vĩ đại." } ],
+    syn: ["elimination", "removal", "extermination"],
+    note: "Động từ: <b>eradicate</b>." },
+
+  { w: "virtually", pos: "adv", ipa: "/ˈvɜːtʃuəli/", vi: "hầu như, gần như",
+    def: "almost completely",
+    usage: ["<b>virtually impossible</b> – gần như không thể", "<b>virtually unchanged</b> – hầu như không thay đổi", "<b>virtually all / no</b> – hầu như tất cả / không có"],
+    ex: [ { en: "The tuatara has remained virtually unchanged for 200 million years.", vi: "Tuatara hầu như không thay đổi suốt 200 triệu năm." },
+          { en: "It is virtually impossible to see tuatara in the wild.", vi: "Gần như không thể nhìn thấy tuatara ngoài tự nhiên." } ],
+    syn: ["almost", "nearly", "practically"],
+    note: "Nghĩa khác: trực tuyến, qua mạng (<i>meet virtually</i>). Đừng nhầm với <b>relatively</b> (tương đối)." },
+
+  { w: "enormous", pos: "adj", ipa: "/ɪˈnɔːməs/", vi: "khổng lồ, to lớn",
+    def: "extremely large",
+    usage: ["<b>an enormous amount / number</b> – lượng / số lượng khổng lồ", "<b>an enormous impact</b> – tác động to lớn", "<b>enormous pressure</b> – áp lực rất lớn"],
+    ex: [ { en: "Introduced predators had an enormous impact on native wildlife.", vi: "Các loài săn mồi du nhập đã tác động rất lớn đến động vật hoang dã bản địa." },
+          { en: "The project cost an enormous amount of money.", vi: "Dự án tốn một khoản tiền khổng lồ." } ],
+    syn: ["huge", "vast", "immense"],
+    note: "Trạng từ: <b>enormously</b>." },
+
+  { w: "fraction", pos: "n", ipa: "/ˈfrækʃn/", vi: "phần nhỏ; phân số",
+    def: "a small part or amount of something; or a number such as ½ or ¾",
+    usage: ["<b>a (tiny / small) fraction of</b> – một phần (rất) nhỏ của...", "<b>a fraction of the cost / size</b> – một phần nhỏ chi phí / kích thước", "<b>for a fraction of a second</b> – trong tích tắc"],
+    ex: [ { en: "Tuatara now live in only a fraction of their former range.", vi: "Tuatara nay chỉ sống ở một phần nhỏ khu vực phân bố trước đây." },
+          { en: "The new phone costs a fraction of the original price.", vi: "Chiếc điện thoại mới chỉ có giá bằng một phần nhỏ giá gốc." } ],
+    syn: ["part", "portion", "proportion"],
+    note: "Phân số: ½ = <i>a half</i>, ¾ = <i>three quarters</i>. Rất hữu ích cho Writing Task 1." },
+
+  { w: "reverse", pos: "v", ipa: "/rɪˈvɜːs/", vi: "đảo ngược",
+    def: "to change something so that it becomes the opposite of what it was; or to go backwards",
+    usage: ["<b>reverse a decline / trend</b> – đảo ngược đà suy giảm / xu hướng", "<b>reverse a decision</b> – hủy bỏ / đảo ngược quyết định", "<b>reverse the damage</b> – khắc phục thiệt hại"],
+    ex: [ { en: "Conservation programmes aim to reverse the decline of the species.", vi: "Các chương trình bảo tồn nhằm đảo ngược đà suy giảm của loài này." },
+          { en: "The court reversed its earlier decision.", vi: "Tòa án đã đảo ngược phán quyết trước đó." } ],
+    syn: ["invert", "undo", "turn around"],
+    note: "Danh từ: <i>the reverse</i> (điều ngược lại); <i>in reverse order</i> (theo thứ tự ngược). Tính từ: <b>reversible</b>." },
+
+  { w: "tolerate", pos: "v", ipa: "/ˈtɒləreɪt/", vi: "chịu đựng, chịu được; dung thứ",
+    def: "to be able to accept or survive something unpleasant; or to allow something you do not like",
+    usage: ["<b>tolerate cold / heat</b> – chịu được lạnh / nóng", "<b>tolerate noise</b> – chịu được tiếng ồn", "<b>refuse to tolerate sth</b> – không dung thứ điều gì"],
+    ex: [ { en: "Tuatara can tolerate much colder temperatures than most reptiles.", vi: "Tuatara chịu được nhiệt độ lạnh hơn nhiều so với hầu hết các loài bò sát." },
+          { en: "The school will not tolerate bullying.", vi: "Nhà trường sẽ không dung thứ hành vi bắt nạt." } ],
+    syn: ["bear", "endure", "put up with"],
+    note: "Danh từ: <b>tolerance</b>. Tính từ: <b>tolerant</b>." }
+];
+const MAP = {};
+W.forEach((x, i) => { x.i = i; MAP[x.w] = x; });
+// Nhóm dễ nhầm: không làm phương án nhiễu cho nhau ở bài Chọn nghĩa
+const FAM = { relatively: 'adv', virtually: 'adv', odd: 'notice', striking: 'notice' };
+W.forEach(x => { x.fam = FAM[x.w] || null; });
+
+const fillItems = [
+  { s: "The lizard is a small ______ with scaly skin.", a: "reptile", o: ["reptile", "predator", "fraction", "legacy"], vi: "Thằn lằn là một loài bò sát nhỏ có da vảy." },
+  { s: "Every year, people gather to ______ the victims of the disaster.", a: "commemorate", o: ["commemorate", "tolerate", "reverse", "thrive"], vi: "Mỗi năm, người dân tụ họp để tưởng nhớ các nạn nhân của thảm họa." },
+  { s: "The closure of the village shop marked the ______ of a 100-year-old business.", a: "demise", o: ["demise", "legacy", "appetite", "aspect"], vi: "Việc cửa hàng trong làng đóng cửa đánh dấu sự kết thúc của một cơ sở kinh doanh 100 năm tuổi." },
+  { s: "She has always felt an ______ with the sea.", a: "affinity", o: ["affinity", "appetite", "anatomy", "aspect"], vi: "Cô ấy luôn cảm thấy gắn bó với biển." },
+  { s: "Cost is only one ______ of the problem.", a: "aspect", o: ["aspect", "anatomy", "appetite", "affinity"], vi: "Chi phí chỉ là một khía cạnh của vấn đề." },
+  { s: "Three, five and seven are ______ numbers.", a: "odd", o: ["odd", "striking", "enormous", "relatively"], vi: "Ba, năm và bảy là các số lẻ." },
+  { s: "My grandmother has a small ______ these days and eats very little.", a: "appetite", o: ["appetite", "affinity", "fraction", "distinction"], vi: "Dạo này bà tôi ăn không ngon miệng và ăn rất ít." },
+  { s: "She graduated with ______ in mathematics.", a: "distinction", o: ["distinction", "demise", "legacy", "eradication"], vi: "Cô ấy tốt nghiệp loại xuất sắc ngành toán." },
+  { s: "Many weeds ______ even in poor soil.", a: "thrive", o: ["thrive", "tolerate", "reverse", "commemorate"], vi: "Nhiều loài cỏ dại phát triển mạnh ngay cả ở đất nghèo dinh dưỡng." },
+  { s: "It is ______ impossible to find a parking space downtown on Friday evenings.", a: "virtually", o: ["virtually", "relatively", "enormous", "odd"], vi: "Gần như không thể tìm được chỗ đỗ xe ở trung tâm vào tối thứ Sáu." },
+  { s: "The concert ticket cost only a ______ of what I had expected.", a: "fraction", o: ["fraction", "distinction", "predator", "reptile"], vi: "Vé buổi hòa nhạc chỉ bằng một phần nhỏ số tiền tôi dự tính." },
+  { s: "Some tropical plants cannot ______ frost.", a: "tolerate", o: ["tolerate", "thrive", "commemorate", "reverse"], vi: "Một số loài cây nhiệt đới không chịu được sương giá." }
+];
+
+const matchItems = [
+  { w: "affinity", d: "A feeling of closeness to someone or something; or a close similarity" },
+  { w: "legacy", d: "Something left behind from the past, or by someone who has died" },
+  { w: "aspect", d: "One part or feature of a situation or problem" },
+  { w: "striking", d: "Very noticeable or impressive" },
+  { w: "demise", d: "The end or failure of something" },
+  { w: "contemporary", d: "A person or thing that lived or existed at the same time as another" },
+  { w: "distinction", d: "A clear difference; or a special honour" },
+  { w: "eradication", d: "The complete removal or destruction of something bad" },
+  { w: "fraction", d: "A small part or amount of something" },
+  { w: "reverse", d: "To change something to its opposite" }
+];
+
+const COMP_TITLES = ["Điền từ – Bộ 1", "Điền từ – Bộ 2", "Điền từ – Bộ 3", "Điền từ – Bộ 4 · Câu chuyện về loài tuatara"];
+const compSets = [
+  [ // Set 1
+    { w: "reptile", s: "The crocodile is the largest living ______.", vi: "Cá sấu là loài bò sát lớn nhất còn tồn tại." },
+    { w: "commemorate", s: "A statue was built to ______ the soldiers who died in the war.", vi: "Một bức tượng được dựng lên để tưởng nhớ những người lính hy sinh trong chiến tranh." },
+    { w: "affinity", s: "Children often have a natural ______ for animals.", vi: "Trẻ em thường có sự yêu mến tự nhiên đối với động vật." },
+    { w: "legacy", s: "The ancient city is a ______ of a great civilisation.", vi: "Thành phố cổ là di sản của một nền văn minh vĩ đại." },
+    { w: "aspect", s: "Health is an important ______ of quality of life.", vi: "Sức khỏe là một khía cạnh quan trọng của chất lượng cuộc sống." },
+    { w: "anatomy", s: "In biology class, students learn about the ______ of the human heart.", vi: "Trong giờ sinh học, học sinh học về cấu tạo của tim người." },
+    { w: "odd", s: "There was an ______ smell coming from the kitchen.", vi: "Có một mùi lạ bốc ra từ nhà bếp." },
+    { w: "striking", s: "There is a ______ similarity between the two paintings.", vi: "Hai bức tranh giống nhau đến kinh ngạc." },
+    { w: "demise", s: "The rise of online shopping has led to the ______ of many small shops.", vi: "Sự phát triển của mua sắm trực tuyến đã dẫn đến sự lụi tàn của nhiều cửa hàng nhỏ." },
+    { w: "contemporary", s: "Shakespeare was a ______ of Queen Elizabeth I.", vi: "Shakespeare là người cùng thời với Nữ hoàng Elizabeth I." }
+  ],
+  [ // Set 2
+    { w: "predator", s: "The eagle is a skilled ______ that hunts from the air.", vi: "Đại bàng là kẻ săn mồi lão luyện, săn mồi từ trên không." },
+    { w: "appetite", s: "A long walk in the fresh air gave him a big ______.", vi: "Một chuyến đi bộ dài trong không khí trong lành khiến anh ấy ăn rất ngon miệng." },
+    { w: "distinction", s: "It is important to make a ______ between weather and climate.", vi: "Điều quan trọng là phân biệt giữa thời tiết và khí hậu." },
+    { w: "relatively", s: "The exam was ______ easy, so most students passed.", vi: "Bài thi tương đối dễ nên hầu hết học sinh đều đỗ." },
+    { w: "thrive", s: "Cactuses ______ in hot, dry climates.", vi: "Xương rồng phát triển tốt ở khí hậu nóng và khô." },
+    { w: "eradication", s: "The ______ of malaria remains a major goal for the World Health Organization.", vi: "Xóa sổ bệnh sốt rét vẫn là mục tiêu lớn của Tổ chức Y tế Thế giới." },
+    { w: "virtually", s: "Since the new law, smoking in public places has ______ disappeared.", vi: "Từ khi có luật mới, việc hút thuốc nơi công cộng gần như đã biến mất." },
+    { w: "enormous", s: "The blue whale has an ______ heart, about the size of a small car.", vi: "Cá voi xanh có trái tim khổng lồ, to bằng một chiếc ô tô nhỏ." },
+    { w: "fraction", s: "Only a small ______ of the population can afford to buy a house.", vi: "Chỉ một phần nhỏ dân số đủ khả năng mua nhà." },
+    { w: "reverse", s: "Scientists hope the new drug will ______ the effects of ageing.", vi: "Các nhà khoa học hy vọng thuốc mới sẽ đảo ngược tác động của lão hóa." },
+    { w: "tolerate", s: "Camels can ______ extreme heat and long periods without water.", vi: "Lạc đà có thể chịu được cái nóng khắc nghiệt và thời gian dài không có nước." }
+  ],
+  [ // Set 3
+    { w: "aspect", s: "We discussed every ______ of the plan before making a decision.", vi: "Chúng tôi đã bàn mọi khía cạnh của kế hoạch trước khi quyết định." },
+    { w: "demise", s: "The company's sudden ______ shocked investors.", vi: "Sự sụp đổ đột ngột của công ty khiến các nhà đầu tư bàng hoàng." },
+    { w: "striking", s: "She bears a ______ resemblance to her grandmother.", vi: "Cô ấy giống bà mình đến kinh ngạc." },
+    { w: "legacy", s: "The former president left a lasting ______ in education.", vi: "Cựu tổng thống đã để lại di sản lâu dài trong lĩnh vực giáo dục." },
+    { w: "affinity", s: "Many people feel a strong ______ with the place where they grew up.", vi: "Nhiều người cảm thấy gắn bó sâu sắc với nơi mình lớn lên." },
+    { w: "enormous", s: "Building the stadium required an ______ amount of steel.", vi: "Việc xây sân vận động cần một lượng thép khổng lồ." },
+    { w: "relatively", s: "Housing in this town is ______ cheap compared with the capital.", vi: "Nhà ở thị trấn này tương đối rẻ so với thủ đô." },
+    { w: "appetite", s: "Young people today have a growing ______ for travel.", vi: "Giới trẻ ngày nay ngày càng ham thích du lịch." },
+    { w: "tolerate", s: "I can't ______ people who are rude to waiters.", vi: "Tôi không chịu nổi những người thô lỗ với nhân viên phục vụ." },
+    { w: "contemporary", s: "Charles Darwin was a ______ of Abraham Lincoln; they were even born on the same day.", vi: "Charles Darwin là người cùng thời với Abraham Lincoln; họ thậm chí còn sinh cùng một ngày." }
+  ],
+  [ // Set 4 – The tuatara story
+    { w: "reptile", s: "The tuatara is an ancient ______ found only in New Zealand.", vi: "Tuatara là loài bò sát cổ xưa chỉ có ở New Zealand." },
+    { w: "commemorate", s: "The tuatara is so loved that New Zealand chose to ______ it on a coin.", vi: "Tuatara được yêu quý đến mức New Zealand đã chọn khắc hình nó lên đồng xu để tôn vinh." },
+    { w: "virtually", s: "Its body has remained ______ unchanged since the age of the dinosaurs.", vi: "Cơ thể nó gần như không thay đổi kể từ thời khủng long." },
+    { w: "anatomy", s: "Scientists are fascinated by the tuatara's unusual ______.", vi: "Các nhà khoa học bị cuốn hút bởi cấu tạo cơ thể khác thường của tuatara." },
+    { w: "odd", s: "One ______ feature is a 'third eye' on the top of its head.", vi: "Một đặc điểm kỳ lạ là 'con mắt thứ ba' trên đỉnh đầu." },
+    { w: "predator", s: "Rats arrived with humans and became a deadly ______ of tuatara eggs.", vi: "Chuột theo chân con người đến và trở thành kẻ săn trứng tuatara nguy hiểm." },
+    { w: "fraction", s: "Today, tuatara survive in only a ______ of their former range.", vi: "Ngày nay, tuatara chỉ còn sống ở một phần nhỏ khu vực phân bố trước đây." },
+    { w: "eradication", s: "The ______ of rats from offshore islands has been a great success.", vi: "Việc xóa sổ chuột trên các đảo ngoài khơi đã thành công lớn." },
+    { w: "thrive", s: "Without rats, young tuatara can ______ once again.", vi: "Không còn chuột, tuatara con có thể sinh sôi trở lại." },
+    { w: "reverse", s: "Conservationists hope to ______ the decline of this unique species.", vi: "Các nhà bảo tồn hy vọng đảo ngược đà suy giảm của loài độc nhất này." }
+  ]
+];
+
+// ======================== HELPERS ========================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+let audioCtx = null;
+function playSound(ok) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = ok ? 'sine' : 'triangle';
+    osc.frequency.value = ok ? 880 : 300;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(ok ? 0.18 : 0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.36);
+  } catch (e) {}
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function miniInfo(x) {
+  return `<b>${x.w}</b> <span class="pos">${x.pos}</span> ${x.ipa} · ${x.vi} · <i>≈ ${x.syn.join(', ')}</i>`;
+}
+function head(title, desc, scoreText, withCheck) {
+  return `<div class="pane-head"><div><div class="pane-title">${title}</div><div class="pane-desc">${desc}</div></div>
+    <div class="actions"><span class="score" data-score>${scoreText}</span>
+    ${withCheck ? '<button class="btn primary" data-check><i class="fas fa-check"></i> Kiểm tra</button>' : ''}
+    <button class="btn" data-reset><i class="fas fa-redo"></i> Làm lại</button></div></div>`;
+}
+
+// ======================== LEARN ========================
+function buildLearn() {
+  return `<div class="pane-head"><div><div class="pane-title">Học từ vựng</div>
+      <div class="pane-desc">Nghĩa, IPA, cách dùng và ví dụ cho ${W.length} từ. Bấm biểu tượng loa để nghe phát âm.</div></div>
+      <input class="search" id="vocabSearch" placeholder="🔍 Tìm từ hoặc nghĩa tiếng Việt..."></div>
+    <div class="vocab-grid">${W.map(x => `
+      <div class="card" data-search="${(x.w + ' ' + x.vi).toLowerCase()}">
+        <div class="vc-head"><span class="vc-num">${String(x.i + 1).padStart(2, '0')}</span><span class="vc-word">${x.w}</span><span class="pos">${x.pos}</span>
+          <span class="vc-ipa">${x.ipa}</span><button class="say" data-say="w${x.i}" title="Nghe phát âm"><i class="fas fa-volume-up"></i></button></div>
+        <div class="vc-vi">${x.vi}</div>
+        <div class="vc-def">${x.def}</div>
+        <div class="vc-label">Cách dùng</div>
+        <ul class="vc-usage">${x.usage.map(u => `<li>${u}</li>`).join('')}</ul>
+        <div class="vc-label">Ví dụ</div>
+        ${x.ex.map((e, j) => `<div class="vc-ex">${e.en}<button class="say small" data-say="e${x.i}-${j}" title="Nghe câu"><i class="fas fa-volume-up"></i></button><div class="vc-ex-vi">${e.vi}</div></div>`).join('')}
+        <div class="vc-syn">Đồng nghĩa: ${x.syn.map(s => `<span>${s}</span>`).join('')}</div>
+        ${x.note ? `<div class="vc-note">💡 ${x.note}</div>` : ''}
+      </div>`).join('')}</div>`;
+}
+function initLearn(pane) {
+  const input = pane.querySelector('#vocabSearch');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    pane.querySelectorAll('.card').forEach(c => { c.style.display = c.dataset.search.includes(q) ? '' : 'none'; });
+  });
+}
+
+// ======================== MCQ (shared) ========================
+const KEYS = ['A', 'B', 'C', 'D'];
+function optsHtml(list) {
+  return `<div class="opts">${list.map((o, i) => `<button class="opt" data-o="${o.v}"><span class="key">${KEYS[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function initMcq(pane, total, feedback) {
+  let score = 0, done = 0;
+  const scoreEl = pane.querySelector('[data-score]');
+  pane.querySelectorAll('.q').forEach(q => {
+    const btns = q.querySelectorAll('.opt');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const ok = btn.dataset.o === q.dataset.ans;
+      btn.classList.add(ok ? 'right' : 'wrong');
+      if (!ok) btns.forEach(b => { if (b.dataset.o === q.dataset.ans) b.classList.add('right'); });
+      done++; if (ok) score++;
+      scoreEl.textContent = `Đúng ${score}/${total}` + (done === total ? ' 🎉' : '');
+      playSound(ok);
+      const fb = document.createElement('div');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = feedback(q, ok);
+      q.appendChild(fb);
+    }));
+  });
+}
+
+// 1) Definitions
+function buildMcqDef() {
+  const order = shuffle(W.map(x => x.i));
+  return head('Chọn nghĩa đúng', 'Chọn định nghĩa tiếng Anh đúng cho mỗi từ. Mỗi câu chỉ được chọn một lần.', `Đúng 0/${W.length}`) +
+    `<div class="q-list">` + order.map((wi, n) => {
+      const x = W[wi];
+      const others = shuffle(W.filter(y => y.i !== wi && !(x.fam && y.fam === x.fam))).slice(0, 3).map(y => y.i);
+      const opts = shuffle([wi, ...others]).map(o => ({ v: o, t: W[o].def }));
+      return `<div class="q" data-ans="${wi}"><div class="q-text"><span class="q-num">${n + 1}.</span>${x.w} <span class="pos">${x.pos}</span></div>${optsHtml(opts)}</div>`;
+    }).join('') + `</div>`;
+}
+function fbDef(q, ok) {
+  const x = W[+q.dataset.ans];
+  return (ok ? '✅ Chính xác! ' : '❌ Chưa đúng. ') + miniInfo(x) + `<br>📝 ${x.ex[0].en} <i>(${x.ex[0].vi})</i>`;
+}
+
+// 2) Choose the word
+function buildMcqFill() {
+  return head('Chọn từ phù hợp', 'Chọn từ đúng để hoàn thành câu. Tất cả đáp án đều giữ nguyên dạng gốc, không cần chia.', `Đúng 0/${fillItems.length}`) +
+    `<div class="q-list">` + fillItems.map((it, k) => `<div class="q" data-ans="${it.a}" data-k="${k}">
+        <div class="q-text"><span class="q-num">${k + 1}.</span>${it.s.replace('______', '<span class="gap">&nbsp;</span>')}</div>
+        ${optsHtml(shuffle([...it.o]).map(o => ({ v: o, t: o })))}</div>`).join('') + `</div>`;
+}
+function fbFill(q, ok) {
+  const it = fillItems[+q.dataset.k];
+  const g = q.querySelector('.gap');
+  g.textContent = it.a; g.classList.add('filled');
+  return (ok ? '✅ Chính xác! ' : `❌ Đáp án đúng: <b>${it.a}</b>. `) + `${it.vi}<br>${miniInfo(MAP[it.a])}`;
+}
+
+// ======================== FILL-IN (shared) ========================
+const SLOT = '<button class="slot empty" type="button">…</button>';
+function bankHtml(words) {
+  return `<div class="bank"><div class="bank-label"><i class="fas fa-hand-pointer"></i> Từ cho sẵn — kéo thả vào ô trống</div><div class="chips">${words.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div></div>`;
+}
+function initFill(pane, explain) {
+  const items = [...pane.querySelectorAll('.item')];
+  const slots = items.map(it => it.querySelector('.slot'));
+  const chips = [...pane.querySelectorAll('.chip')];
+  const bank = pane.querySelector('.bank');
+  const scoreEl = pane.querySelector('[data-score]');
+  const checkBtn = pane.querySelector('[data-check]');
+  const total = items.length;
+  let checked = false, drag = null;
+
+  const chipOf = w => chips.find(c => c.dataset.w === w);
+  function progress() { scoreEl.textContent = `Đã điền ${slots.filter(s => s.dataset.w).length}/${total}`; }
+  function setSlot(s, w) {
+    if (w) { s.dataset.w = w; s.textContent = w; s.classList.remove('empty'); }
+    else { delete s.dataset.w; s.textContent = '…'; s.classList.add('empty'); }
+  }
+  function clear(s) {
+    const w = s.dataset.w; if (!w) return;
+    chipOf(w).classList.remove('used'); setSlot(s, null); progress();
+  }
+  function put(slot, w, from) {
+    if (slot === from) return;
+    const prev = slot.dataset.w;
+    if (from) setSlot(from, prev || null);          // kéo từ ô này sang ô khác → đổi chỗ
+    else { chipOf(w).classList.add('used'); if (prev) chipOf(prev).classList.remove('used'); }
+    setSlot(slot, w);
+    slot.classList.add('pop'); setTimeout(() => slot.classList.remove('pop'), 250);
+    progress();
+  }
+
+  // ---------- Pointer drag (chuột + cảm ứng) ----------
+  function startDrag(e, word, from, src) {
+    if (checked || e.button > 0) return;
+    e.preventDefault();
+    drag = { word, from, src, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, ghost: null, over: null, armUp: false, raf: 0 };
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('touchmove', stopScroll, { passive: false });
+  }
+  function stopScroll(e) { if (drag) e.preventDefault(); }
+  function slotAt(x, y) {
+    if (checked) return null;
+    const el = document.elementFromPoint(x, y);
+    const slot = el && el.closest('.slot');
+    if (slot && pane.contains(slot)) return slot;
+    // dung sai: chấp nhận thả gần ô trống (trong 14px)
+    const pad = 14;
+    for (const s of slots) {
+      const r = s.getBoundingClientRect();
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return s;
+    }
+    return null;
+  }
+  function hitTest() {
+    const tgt = slotAt(drag.x, drag.y);
+    if (drag.over !== tgt) {
+      if (drag.over) drag.over.classList.remove('over');
+      drag.over = tgt;
+      if (tgt) tgt.classList.add('over');
+    }
+  }
+  function loop(ts) {
+    if (!drag || !drag.moved) return;
+    const bankBottom = bank.getBoundingClientRect().bottom;
+    if (drag.y > bankBottom + 80) drag.armUp = true;
+    const edge = 50;
+    let dir = 0;
+    if (drag.y > window.innerHeight - edge) dir = 1;
+    else if (drag.armUp && drag.y > bankBottom - 6 && drag.y < bankBottom + edge) dir = -1;
+    if (dir) {
+      if (!drag.edgeSince) drag.edgeSince = ts;
+      // Đang trỏ vào ô trống → giữ yên 0,5 giây mới cuộn (để thả được vào ô sát mép)
+      const wait = drag.over ? 500 : 0;
+      if (ts - drag.edgeSince >= wait) {
+        const depth = dir > 0 ? drag.y - (window.innerHeight - edge) : bankBottom + edge - drag.y;
+        window.scrollBy(0, dir * Math.min(16, Math.ceil(depth / 3) + 3));
+        hitTest();
+      }
+    } else drag.edgeSince = 0;
+    drag.raf = requestAnimationFrame(loop);
+  }
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.moved) {
+      if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+      drag.moved = true;
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'ghost';
+      drag.ghost.textContent = drag.word;
+      document.body.appendChild(drag.ghost);
+      drag.src.classList.add('dragging');
+      document.body.classList.add('is-dragging');
+      drag.raf = requestAnimationFrame(loop);
+    }
+    drag.ghost.style.transform = `translate(${drag.x}px, ${drag.y}px) translate(-50%, -130%)`;
+    hitTest();
+  }
+  function end() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('touchmove', stopScroll);
+    if (drag) {
+      cancelAnimationFrame(drag.raf);
+      if (drag.ghost) drag.ghost.remove();
+      if (drag.over) drag.over.classList.remove('over');
+      drag.src.classList.remove('dragging');
+    }
+    document.body.classList.remove('is-dragging');
+    drag = null;
+  }
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { drag.x = e.clientX; drag.y = e.clientY; hitTest(); }
+    const { word, from, moved, over } = drag;
+    if (!moved) { if (from) clear(from); }            // chạm vào ô đã điền → trả từ về hộp
+    else if (over) put(over, word, from);
+    else if (from) clear(from);                       // kéo từ đã điền ra ngoài → trả về hộp
+    end();
+  }
+  function onCancel() { end(); }
+
+  const blockTouch = el => el.addEventListener('touchstart', e => {
+    if (!checked && !el.classList.contains('used') && (el.classList.contains('chip') || el.dataset.w)) e.preventDefault();
+  }, { passive: false });
+  chips.forEach(blockTouch); slots.forEach(blockTouch);
+  chips.forEach(c => c.addEventListener('pointerdown', e => {
+    if (c.classList.contains('used')) return;
+    startDrag(e, c.dataset.w, null, c);
+  }));
+  slots.forEach(s => s.addEventListener('pointerdown', e => {
+    if (!s.dataset.w) return;
+    startDrag(e, s.dataset.w, s, s);
+  }));
+
+  checkBtn.addEventListener('click', () => {
+    if (checked) return;
+    checked = true;
+    pane.classList.add('checked');
+    let sc = 0;
+    items.forEach((it, i) => {
+      const s = slots[i];
+      if (s.dataset.w === it.dataset.exp) { sc++; s.classList.add('right'); }
+      else {
+        s.classList.add('wrong');
+        if (!s.dataset.w) { s.textContent = '(trống)'; s.classList.remove('empty'); }
+        s.insertAdjacentHTML('afterend', `<span class="fix">→ ${it.dataset.exp}</span>`);
+      }
+      const d = document.createElement('div');
+      d.className = 'expl'; d.innerHTML = explain(it);
+      it.appendChild(d);
+    });
+    scoreEl.textContent = `Đúng ${sc}/${total}`;
+    checkBtn.disabled = true;
+    playSound(sc >= total * 0.7);
+    const r = pane.querySelector('.result');
+    r.style.display = 'block';
+    r.className = 'result ' + (sc >= total * 0.7 ? 'good' : 'mid');
+    r.innerHTML = sc === total ? '🎉 Xuất sắc! Bạn làm đúng tất cả.'
+      : sc >= total * 0.7 ? `👍 Tốt lắm: ${sc}/${total}. Xem lại các câu sai ở trên rồi bấm “Làm lại” để luyện thêm.`
+      : `💪 Bạn đúng ${sc}/${total}. Đọc phần giải thích dưới mỗi câu, rồi bấm “Làm lại” để thử lần nữa.`;
+  });
+}
+const FILL_DESC = '<b>Kéo</b> từ trong hộp “Từ cho sẵn” và <b>thả</b> vào ô trống — hộp từ luôn hiện phía trên khi bạn cuộn xuống. Kéo từ đã điền sang ô khác để đổi chỗ; kéo ra ngoài hoặc chạm vào nó để trả lại. Điền nguyên dạng, không cần chia. Xong thì bấm <b>Kiểm tra</b>.';
+
+// 3) Matching
+function buildMatching() {
+  const rows = shuffle([...matchItems]);
+  return head('Nối từ với nghĩa', FILL_DESC, `Đã điền 0/${rows.length}`, true) +
+    bankHtml(shuffle(rows.map(r => r.w))) +
+    `<div class="items">` + rows.map((r, n) => `<div class="item" data-exp="${r.w}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${SLOT} <span class="def">= ${r.d}</span></div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+
+// 4) Completion sets
+function buildComp(si) {
+  const set = compSets[si];
+  const order = shuffle(set.map((_, k) => k));
+  return head(COMP_TITLES[si], FILL_DESC, `Đã điền 0/${set.length}`, true) +
+    bankHtml(shuffle(set.map(it => it.w))) +
+    `<div class="items">` + order.map((k, n) => `<div class="item" data-exp="${set[k].w}" data-k="${k}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${set[k].s.replace('______', SLOT)}</div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+const explainComp = si => it => `${miniInfo(MAP[it.dataset.exp])}<br>🇻🇳 ${compSets[si][+it.dataset.k].vi}`;
+
+// ======================== RENDER & TABS ========================
+const builders = {
+  learn:    { html: buildLearn, init: initLearn },
+  mcqDef:   { html: buildMcqDef, init: p => initMcq(p, W.length, fbDef) },
+  mcqFill:  { html: buildMcqFill, init: p => initMcq(p, fillItems.length, fbFill) },
+  matching: { html: buildMatching, init: p => initFill(p, it => miniInfo(MAP[it.dataset.exp])) },
+  comp1:    { html: () => buildComp(0), init: p => initFill(p, explainComp(0)) },
+  comp2:    { html: () => buildComp(1), init: p => initFill(p, explainComp(1)) },
+  comp3:    { html: () => buildComp(2), init: p => initFill(p, explainComp(2)) },
+  comp4:    { html: () => buildComp(3), init: p => initFill(p, explainComp(3)) }
+};
+const main = document.getElementById('main');
+let currentTab = 'learn';
+function renderPane(id) {
+  const pane = document.getElementById(id + 'Pane');
+  pane.innerHTML = builders[id].html();
+  builders[id].init(pane);
+}
+function showPane(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === id + 'Pane'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  currentTab = id;
+}
+function setStick() { document.documentElement.style.setProperty('--stick', (document.querySelector('.top').offsetHeight + 10) + 'px'); }
+
+main.innerHTML = Object.keys(builders).map(id => `<section id="${id}Pane" class="pane"></section>`).join('');
+Object.keys(builders).forEach(renderPane);
+showPane(currentTab);
+setStick();
+window.addEventListener('resize', setStick);
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  showPane(t.dataset.tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { renderPane(currentTab); return; }
+  const say = e.target.closest('.say');
+  if (say) {
+    const k = say.dataset.say;
+    if (k[0] === 'w') speak(W[+k.slice(1)].w);
+    else { const [i, j] = k.slice(1).split('-').map(Number); speak(W[i].ex[j].en); }
+  }
+});
+</script>
+</body>
+</html>
